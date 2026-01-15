@@ -1,0 +1,83 @@
+================================================================================
+RELATÓRIO COMPARATIVO: VANILLA GAN vs WASSERSTEIN GAN
+================================================================================
+
+Autor: Prof. Dr. Bruno Duarte Gomes
+Disciplina: IA Generativa (PPGEE0248)
+Programa de Pós-Graduação em Engenharia Elétrica - UFPA
+
+================================================================================
+1. MÉTRICAS DE CONVERGÊNCIA
+================================================================================
+
+VANILLA GAN:
+----------------------------------------
+  Perda final do gerador: 0.9901
+  Variância da perda do gerador: 0.0237
+  Desvio padrão da perda: 0.1541
+  Época de convergência: 13
+  Acurácia final em reais: 70.72%
+  Acurácia final em fakes: 69.38%
+
+WASSERSTEIN GAN:
+----------------------------------------
+  Perda final do gerador: -0.0013
+  Variância da perda do gerador: 0.0000
+  Desvio padrão da perda: 0.0039
+  Época de convergência: 30
+  Distância de Wasserstein final: 0.0053
+
+================================================================================
+2. COMPARAÇÃO DE DESEMPENHO
+================================================================================
+
+ESTABILIDADE DE TREINAMENTO:
+----------------------------------------
+  [OK] WGAN apresentou MENOR variancia na perda do gerador
+    Vanilla GAN: 0.0237
+    WGAN: 0.0000
+    Diferença: 0.0237
+
+VELOCIDADE DE CONVERGÊNCIA:
+----------------------------------------
+  Vanilla GAN convergiu na época: 13
+  WGAN convergiu na época: 30
+  [OK] Vanilla GAN convergiu MAIS RAPIDO
+    Diferença: 17 épocas
+
+TEMPO COMPUTACIONAL:
+----------------------------------------
+  Vanilla GAN:
+    Tempo total: 1.48 minutos
+    Tempo médio por época: 0.89 segundos
+  WGAN:
+    Tempo total: 3.63 minutos
+    Tempo médio por época: 2.18 segundos
+  Diferença: 2.15 minutos
+  [INFO] WGAN levou 144.7% mais tempo que Vanilla GAN
+
+================================================================================
+3. CONCLUSÕES
+================================================================================
+
+Modelo mais estável: WGAN
+Modelo com convergência mais rápida: Vanilla GAN
+
+OBSERVAÇÕES:
+----------------------------------------
+
+- WGAN geralmente apresenta treinamento mais estavel devido a
+  Wasserstein distance, que nao satura como BCE loss.
+
+- WGAN requer mais atualizacoes do critic (N_CRITIC=5), o que
+  pode aumentar o tempo de treinamento por epoca.
+
+- A acuracia do discriminador na Vanilla GAN proxima de 50%
+  indica equilibrio de Nash (discriminador confuso).
+
+- Wasserstein distance fornece uma metrica mais interpretavel
+  de qualidade do gerador que BCE loss.
+
+================================================================================
+FIM DO RELATÓRIO
+================================================================================
